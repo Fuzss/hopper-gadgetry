@@ -1,6 +1,6 @@
 package fuzs.hoppergadgetry.common.world.level.block.entity;
 
-import fuzs.hoppergadgetry.common.init.ModRegistry;
+import fuzs.hoppergadgetry.common.init.ModBlockEntityTypes;
 import fuzs.hoppergadgetry.common.world.level.block.ChuteBlock;
 import fuzs.puzzleslib.common.api.block.v1.entity.BlockEntityHelper;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingBlockEntity;
@@ -30,7 +30,7 @@ public class ChuteBlockEntity extends HopperBlockEntity implements TickingBlockE
 
     public ChuteBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(blockPos, Blocks.HOPPER.defaultBlockState());
-        BlockEntityHelper.init(this, ModRegistry.CHUTE_BLOCK_ENTITY_TYPE.value(), blockState);
+        BlockEntityHelper.init(this, ModBlockEntityTypes.CHUTE_BLOCK_ENTITY_TYPE.value(), blockState);
         super.setItems(NonNullList.create());
     }
 

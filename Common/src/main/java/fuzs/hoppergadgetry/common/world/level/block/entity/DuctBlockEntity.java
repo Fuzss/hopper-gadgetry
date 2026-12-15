@@ -1,6 +1,6 @@
 package fuzs.hoppergadgetry.common.world.level.block.entity;
 
-import fuzs.hoppergadgetry.common.init.ModRegistry;
+import fuzs.hoppergadgetry.common.init.ModBlockEntityTypes;
 import fuzs.hoppergadgetry.common.world.inventory.DuctMenu;
 import fuzs.hoppergadgetry.common.world.level.block.DuctBlock;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingBlockEntity;
@@ -26,7 +26,7 @@ public class DuctBlockEntity extends NonHopperBlockEntity implements WorldlyCont
     static final int[] SLOTS = {0};
 
     public DuctBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModRegistry.DUCT_BLOCK_ENTITY_TYPE.value(), blockPos, blockState);
+        super(ModBlockEntityTypes.DUCT_BLOCK_ENTITY_TYPE.value(), blockPos, blockState);
         this.setItems(NonNullList.withSize(1, ItemStack.EMPTY));
     }
 

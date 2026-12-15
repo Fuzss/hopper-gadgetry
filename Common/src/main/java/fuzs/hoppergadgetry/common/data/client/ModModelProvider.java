@@ -1,7 +1,8 @@
 package fuzs.hoppergadgetry.common.data.client;
 
 import fuzs.hoppergadgetry.common.HopperGadgetry;
-import fuzs.hoppergadgetry.common.init.ModRegistry;
+import fuzs.hoppergadgetry.common.init.ModBlocks;
+import fuzs.hoppergadgetry.common.init.ModItems;
 import fuzs.hoppergadgetry.common.world.level.block.DuctBlock;
 import fuzs.puzzleslib.common.api.client.data.v3.models.AbstractModelProvider;
 import fuzs.puzzleslib.common.api.client.data.v3.models.ModelLocationHelper;
@@ -47,9 +48,9 @@ public class ModModelProvider extends AbstractModelProvider {
 
     @Override
     public void addBlockModels(BlockModelGenerators blockModelGenerators) {
-        this.createDuct(ModRegistry.DUCT_BLOCK.value(), blockModelGenerators);
-        this.createChute(ModRegistry.CHUTE_BLOCK.value(), blockModelGenerators);
-        this.createGratedHopper(ModRegistry.GRATED_HOPPER_BLOCK.value(), blockModelGenerators);
+        this.createDuct(ModBlocks.DUCT_BLOCK.value(), blockModelGenerators);
+        this.createChute(ModBlocks.CHUTE_BLOCK.value(), blockModelGenerators);
+        this.createGratedHopper(ModBlocks.GRATED_HOPPER_BLOCK.value(), blockModelGenerators);
     }
 
     public final void createDuct(Block block, BlockModelGenerators blockModelGenerators) {
@@ -164,10 +165,10 @@ public class ModModelProvider extends AbstractModelProvider {
 
     @Override
     public void addItemModels(ItemModelGenerators builder) {
-        builder.generateFlatItem(ModRegistry.GRATED_HOPPER_ITEM.value(), ModelTemplates.FLAT_ITEM);
-        builder.generateFlatItem(ModRegistry.CHUTE_ITEM.value(), ModelTemplates.FLAT_ITEM);
-        builder.generateFlatItem(ModRegistry.DUCT_ITEM.value(), ModelTemplates.FLAT_ITEM);
-        builder.generateFlatItem(ModRegistry.GRATED_HOPPER_MINECART_ITEM.value(), ModelTemplates.FLAT_ITEM);
-        builder.generateFlatItem(ModRegistry.CHUTE_MINECART_ITEM.value(), ModelTemplates.FLAT_ITEM);
+        builder.generateFlatItem(ModItems.GRATED_HOPPER_ITEM.value(), ModelTemplates.FLAT_ITEM);
+        builder.generateFlatItem(ModItems.CHUTE_ITEM.value(), ModelTemplates.FLAT_ITEM);
+        builder.generateFlatItem(ModItems.DUCT_ITEM.value(), ModelTemplates.FLAT_ITEM);
+        builder.generateFlatItem(ModItems.GRATED_HOPPER_MINECART_ITEM.value(), ModelTemplates.FLAT_ITEM);
+        builder.generateFlatItem(ModItems.CHUTE_MINECART_ITEM.value(), ModelTemplates.FLAT_ITEM);
     }
 }

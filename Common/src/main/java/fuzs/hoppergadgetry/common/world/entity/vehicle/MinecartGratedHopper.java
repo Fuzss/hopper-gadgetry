@@ -1,9 +1,10 @@
 package fuzs.hoppergadgetry.common.world.entity.vehicle;
 
-import fuzs.hoppergadgetry.common.init.ModRegistry;
+import fuzs.hoppergadgetry.common.init.ModBlocks;
+import fuzs.hoppergadgetry.common.init.ModItems;
+import fuzs.hoppergadgetry.common.world.inventory.FilterContainer;
 import fuzs.hoppergadgetry.common.world.inventory.GratedHopperMenu;
 import fuzs.hoppergadgetry.common.world.level.block.entity.GratedHopperBlockEntity;
-import fuzs.puzzleslib.common.api.container.v1.ContainerMenuHelper;
 import fuzs.puzzleslib.common.api.container.v1.ContainerSerializationHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -11,7 +12,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.ItemStackWithSlot;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
@@ -38,21 +38,13 @@ public class MinecartGratedHopper extends MinecartHopper {
 
     @Override
     public BlockState getDefaultDisplayBlockState() {
-        return ModRegistry.GRATED_HOPPER_BLOCK.value().defaultBlockState();
-    }
-
-    @Override
-    public void chestVehicleDestroyed(DamageSource damageSource, ServerLevel serverLevel, Entity entity) {
-        if (serverLevel.getGameRules().get(GameRules.ENTITY_DROPS)) {
-            dropsContents(this, this.filterItems);
-        }
-
-        super.chestVehicleDestroyed(damageSource, serverLevel, entity);
+        return ModBlocks.GRATED_HOPPER_BLOCK.value().defaultBlockState();
     }
 
     @Override
     public void remove(RemovalReason removalReason) {
-        if (!this.level().isClientSide() && removalReason.shouldDestroy()) {
+        if (this.level() instanceof ServerLevel serverLevel && removalReason.shouldDestroy()
+                && serverLevel.getGameRules().get(GameRules.ENTITY_DROPS)) {
             dropsContents(this, this.filterItems);
         }
 
@@ -112,16 +104,16 @@ public class MinecartGratedHopper extends MinecartHopper {
         return new GratedHopperMenu(containerId,
                 playerInventory,
                 this,
-                ContainerMenuHelper.createListBackedContainer(this.filterItems, this));
+                new FilterContainer(this.filterItems, this));
     }
 
     @Override
     protected Item getDropItem() {
-        return ModRegistry.GRATED_HOPPER_MINECART_ITEM.value();
+        return ModItems.GRATED_HOPPER_MINECART_ITEM.value();
     }
 
     @Override
     public ItemStack getPickResult() {
-        return ModRegistry.GRATED_HOPPER_MINECART_ITEM.value().getDefaultInstance();
+        return ModItems.GRATED_HOPPER_MINECART_ITEM.value().getDefaultInstance();
     }
 }

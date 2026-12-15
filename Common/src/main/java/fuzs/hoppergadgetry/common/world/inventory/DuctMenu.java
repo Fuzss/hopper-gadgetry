@@ -1,6 +1,6 @@
 package fuzs.hoppergadgetry.common.world.inventory;
 
-import fuzs.hoppergadgetry.common.init.ModRegistry;
+import fuzs.hoppergadgetry.common.init.ModMenuTypes;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -19,7 +19,7 @@ public class DuctMenu extends AbstractContainerMenu {
     }
 
     public DuctMenu(int containerId, Inventory inventory, Container container) {
-        super(ModRegistry.DUCT_MENU_TYPE.value(), containerId);
+        super(ModMenuTypes.DUCT_MENU_TYPE.value(), containerId);
         this.container = container;
         checkContainerSize(container, CONTAINER_SIZE);
         container.startOpen(inventory.player);
@@ -29,7 +29,8 @@ public class DuctMenu extends AbstractContainerMenu {
 
     private void addContainerSlots(Container container) {
         for (int i = 0; i < container.getContainerSize(); ++i) {
-            this.addSlot(new Slot(container, i, 89 - container.getContainerSize() * 18 / 2 + i * 18, 20));
+            this.addSlot(new Slot(container, i, 89 - container.getContainerSize() * 18 / 2 + i * 18, 20,
+                    Slot.Section.CONTAINER));
         }
     }
 

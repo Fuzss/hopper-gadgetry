@@ -1,7 +1,8 @@
 package fuzs.hoppergadgetry.common.world.level.block;
 
 import com.mojang.math.OctahedralGroup;
-import fuzs.hoppergadgetry.common.init.ModRegistry;
+import fuzs.hoppergadgetry.common.init.ModBlockEntityTypes;
+import fuzs.hoppergadgetry.common.init.ModTags;
 import fuzs.hoppergadgetry.common.world.level.block.entity.DuctBlockEntity;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingEntityBlock;
 import net.minecraft.core.BlockPos;
@@ -29,7 +30,6 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -47,20 +47,15 @@ public class DuctBlock extends BaseEntityBlock implements TickingEntityBlock<Duc
     public static final BooleanProperty WEST = BlockStateProperties.WEST;
     public static final BooleanProperty UP = BlockStateProperties.UP;
     public static final BooleanProperty DOWN = BlockStateProperties.DOWN;
-    /**
-     * @deprecated use {@link Shapes#BLOCK_CENTER}
-     */
-    @Deprecated
-    private static final Vec3 BLOCK_CENTER = new Vec3(0.5, 0.5, 0.5);
     private static final VoxelShape SHAPE = Block.box(4.0, 4.0, 4.0, 12.0, 12.0, 12.0);
     private static final VoxelShape OUTPUT_SHAPE = Block.box(6.0, 12.0, 6.0, 10.0, 16.0, 10.0);
     private static final VoxelShape INPUT_SHAPE = Block.box(5.0, 12.0, 5.0, 11.0, 16.0, 11.0);
     private static final Map<Direction, VoxelShape> DIRECTIONAL_OUTPUT_SHAPES = Shapes.rotateAll(OUTPUT_SHAPE,
             OctahedralGroup.BLOCK_ROT_X_90,
-            BLOCK_CENTER);
+            Shapes.BLOCK_CENTER);
     private static final Map<Direction, VoxelShape> DIRECTIONAL_INPUT_SHAPES = Shapes.rotateAll(INPUT_SHAPE,
             OctahedralGroup.BLOCK_ROT_X_90,
-            BLOCK_CENTER);
+            Shapes.BLOCK_CENTER);
     private static final VoxelShape[] SHAPES = makeVoxelShapes();
     private static final Property<?>[] FACING_PROPERTIES = new Property[]{
             // order matters, check hopper facing first
@@ -87,7 +82,7 @@ public class DuctBlock extends BaseEntityBlock implements TickingEntityBlock<Duc
 
     @Override
     public BlockEntityType<? extends DuctBlockEntity> getBlockEntityType() {
-        return ModRegistry.DUCT_BLOCK_ENTITY_TYPE.value();
+        return ModBlockEntityTypes.DUCT_BLOCK_ENTITY_TYPE.value();
     }
 
     @Override
@@ -206,7 +201,7 @@ public class DuctBlock extends BaseEntityBlock implements TickingEntityBlock<Duc
     }
 
     private boolean canConnect(BlockState neighborBlockState, Direction direction) {
-        if (neighborBlockState.is(ModRegistry.DUCT_INPUTS_BLOCK_TAG)) {
+        if (neighborBlockState.is(ModTags.Blocks.DUCT_INPUTS_BLOCK_TAG)) {
             for (Property<?> property : FACING_PROPERTIES) {
                 if (neighborBlockState.hasProperty(property)) {
                     return neighborBlockState.getValue(property) == direction;

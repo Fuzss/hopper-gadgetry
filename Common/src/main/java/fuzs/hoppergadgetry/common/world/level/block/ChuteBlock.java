@@ -1,6 +1,6 @@
 package fuzs.hoppergadgetry.common.world.level.block;
 
-import fuzs.hoppergadgetry.common.init.ModRegistry;
+import fuzs.hoppergadgetry.common.init.ModBlockEntityTypes;
 import fuzs.hoppergadgetry.common.world.level.block.entity.ChuteBlockEntity;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingEntityBlock;
 import net.minecraft.core.BlockPos;
@@ -37,7 +37,7 @@ public class ChuteBlock extends BaseEntityBlock implements TickingEntityBlock<Ch
 
     @Override
     public BlockEntityType<? extends ChuteBlockEntity> getBlockEntityType() {
-        return ModRegistry.CHUTE_BLOCK_ENTITY_TYPE.value();
+        return ModBlockEntityTypes.CHUTE_BLOCK_ENTITY_TYPE.value();
     }
 
     @Override

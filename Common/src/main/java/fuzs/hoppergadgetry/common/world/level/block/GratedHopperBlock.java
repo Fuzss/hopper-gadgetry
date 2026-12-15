@@ -1,6 +1,6 @@
 package fuzs.hoppergadgetry.common.world.level.block;
 
-import fuzs.hoppergadgetry.common.init.ModRegistry;
+import fuzs.hoppergadgetry.common.init.ModBlockEntityTypes;
 import fuzs.hoppergadgetry.common.world.level.block.entity.GratedHopperBlockEntity;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingEntityBlock;
 import net.minecraft.core.BlockPos;
@@ -24,7 +24,7 @@ public class GratedHopperBlock extends HopperBlock implements TickingEntityBlock
 
     @Override
     public BlockEntityType<? extends GratedHopperBlockEntity> getBlockEntityType() {
-        return ModRegistry.GRATED_HOPPER_BLOCK_ENTITY_TYPE.value();
+        return ModBlockEntityTypes.GRATED_HOPPER_BLOCK_ENTITY_TYPE.value();
     }
 
     @Override

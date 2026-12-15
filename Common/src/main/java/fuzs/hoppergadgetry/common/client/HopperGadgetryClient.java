@@ -2,12 +2,12 @@ package fuzs.hoppergadgetry.common.client;
 
 import fuzs.hoppergadgetry.common.HopperGadgetry;
 import fuzs.hoppergadgetry.common.client.gui.screens.inventory.HopperLikeScreen;
-import fuzs.hoppergadgetry.common.init.ModRegistry;
+import fuzs.hoppergadgetry.common.init.ModEntityTypes;
+import fuzs.hoppergadgetry.common.init.ModMenuTypes;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.EntityRenderersContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.LayerDefinitionsContext;
-import fuzs.puzzleslib.common.api.client.core.v1.context.MenuScreensContext;
-import fuzs.puzzleslib.common.api.client.init.v1.ModelLayerFactory;
+import fuzs.puzzleslib.common.api.client.init.v2.model.ModelLayerFactory;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.cart.MinecartModel;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -22,26 +22,22 @@ public class HopperGadgetryClient implements ClientModConstructor {
     public static final ModelLayerLocation CHUTE_MINECART = MODEL_LAYERS.registerModelLayer("chute_minecart");
 
     @Override
-    public void onRegisterEntityRenderers(EntityRenderersContext context) {
-        context.registerEntityRenderer(ModRegistry.GRATED_HOPPER_MINECART_ENTITY_TYPE.value(),
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.registerEntityRenderer(ModEntityTypes.GRATED_HOPPER_MINECART_ENTITY_TYPE,
                 getMinecartRendererProvider(GRATED_HOPPER_MINECART));
-        context.registerEntityRenderer(ModRegistry.CHUTE_MINECART_ENTITY_TYPE.value(),
+        context.registerEntityRenderer(ModEntityTypes.CHUTE_MINECART_ENTITY_TYPE,
                 getMinecartRendererProvider(CHUTE_MINECART));
+        context.registerMenuScreen(ModMenuTypes.GRATED_HOPPER_MENU_TYPE,
+                HopperLikeScreen.create(HopperLikeScreen.GRATED_HOPPER_LOCATION,
+                        HopperLikeScreen.GRATED_HOPPER_IMAGE_HEIGHT));
+        context.registerMenuScreen(ModMenuTypes.DUCT_MENU_TYPE,
+                HopperLikeScreen.create(HopperLikeScreen.DUCT_LOCATION, HopperLikeScreen.DUCT_IMAGE_HEIGHT));
     }
 
     @SuppressWarnings("unchecked")
     private static <T extends AbstractMinecart> EntityRendererProvider<T> getMinecartRendererProvider(ModelLayerLocation modelLayerLocation) {
         return (EntityRendererProvider.Context context) -> (EntityRenderer<T, ?>) new MinecartRenderer(context,
                 modelLayerLocation);
-    }
-
-    @Override
-    public void onRegisterMenuScreens(MenuScreensContext context) {
-        context.registerMenuScreen(ModRegistry.GRATED_HOPPER_MENU_TYPE.value(),
-                HopperLikeScreen.create(HopperLikeScreen.GRATED_HOPPER_LOCATION,
-                        HopperLikeScreen.GRATED_HOPPER_IMAGE_HEIGHT));
-        context.registerMenuScreen(ModRegistry.DUCT_MENU_TYPE.value(),
-                HopperLikeScreen.create(HopperLikeScreen.DUCT_LOCATION, HopperLikeScreen.DUCT_IMAGE_HEIGHT));
     }
 
     @Override

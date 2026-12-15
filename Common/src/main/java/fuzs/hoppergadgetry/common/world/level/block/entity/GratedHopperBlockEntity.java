@@ -1,11 +1,11 @@
 package fuzs.hoppergadgetry.common.world.level.block.entity;
 
 import fuzs.hoppergadgetry.common.HopperGadgetry;
-import fuzs.hoppergadgetry.common.init.ModRegistry;
+import fuzs.hoppergadgetry.common.init.ModBlockEntityTypes;
+import fuzs.hoppergadgetry.common.world.inventory.FilterContainer;
 import fuzs.hoppergadgetry.common.world.inventory.GratedHopperMenu;
 import fuzs.puzzleslib.common.api.block.v1.entity.BlockEntityHelper;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingBlockEntity;
-import fuzs.puzzleslib.common.api.container.v1.ContainerMenuHelper;
 import fuzs.puzzleslib.common.api.container.v1.ContainerSerializationHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,7 +37,7 @@ public class GratedHopperBlockEntity extends HopperBlockEntity implements Tickin
 
     public GratedHopperBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(blockPos, Blocks.HOPPER.defaultBlockState());
-        BlockEntityHelper.init(this, ModRegistry.GRATED_HOPPER_BLOCK_ENTITY_TYPE.value(), blockState);
+        BlockEntityHelper.init(this, ModBlockEntityTypes.GRATED_HOPPER_BLOCK_ENTITY_TYPE.value(), blockState);
     }
 
     @Override
@@ -136,7 +136,7 @@ public class GratedHopperBlockEntity extends HopperBlockEntity implements Tickin
     }
 
     public Container getFilterContainer() {
-        return ContainerMenuHelper.createListBackedContainer(this.filterItems, this);
+        return new FilterContainer(this.filterItems, this);
     }
 
     public static void entityInside(Level level, BlockPos blockPos, BlockState blockState, Entity entity, HopperBlockEntity blockEntity) {

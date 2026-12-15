@@ -1,6 +1,6 @@
 package fuzs.hoppergadgetry.common.world.inventory;
 
-import fuzs.hoppergadgetry.common.init.ModRegistry;
+import fuzs.hoppergadgetry.common.init.ModMenuTypes;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -23,7 +23,7 @@ public class GratedHopperMenu extends AbstractContainerMenu {
     }
 
     public GratedHopperMenu(int containerId, Inventory inventory, Container container, Container filterContainer) {
-        super(ModRegistry.GRATED_HOPPER_MENU_TYPE.value(), containerId);
+        super(ModMenuTypes.GRATED_HOPPER_MENU_TYPE.value(), containerId);
         this.hopper = container;
         checkContainerSize(container, CONTAINER_SIZE);
         checkContainerSize(filterContainer, FILTER_CONTAINER_SIZE);
@@ -34,10 +34,12 @@ public class GratedHopperMenu extends AbstractContainerMenu {
 
     private void addContainerSlots(Container container, Container filterContainer) {
         for (int i = 0; i < container.getContainerSize(); ++i) {
-            this.addSlot(new Slot(container, i, 89 - container.getContainerSize() * 18 / 2 + i * 18, 20));
+            this.addSlot(new Slot(container, i, 89 - container.getContainerSize() * 18 / 2 + i * 18, 20,
+                    Slot.Section.CONTAINER));
         }
         for (int i = 0; i < filterContainer.getContainerSize(); i++) {
-            this.addSlot(new Slot(filterContainer, i, 89 - container.getContainerSize() * 18 / 2 + i * 18, 20 + 31) {
+            this.addSlot(new Slot(filterContainer, i, 89 - container.getContainerSize() * 18 / 2 + i * 18, 20 + 31,
+                    Slot.Section.CONTAINER) {
                 @Override
                 public int getMaxStackSize() {
                     return 1;

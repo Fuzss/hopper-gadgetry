@@ -4,7 +4,8 @@ import fuzs.hoppergadgetry.common.HopperGadgetry;
 import fuzs.hoppergadgetry.common.data.loot.ModBlockLootProvider;
 import fuzs.hoppergadgetry.common.data.tags.ModBlockTagsProvider;
 import fuzs.hoppergadgetry.common.data.ModRecipeProvider;
-import fuzs.hoppergadgetry.common.init.ModRegistry;
+import fuzs.hoppergadgetry.common.init.ModBlockEntityTypes;
+import fuzs.hoppergadgetry.common.init.ModEntityTypes;
 import fuzs.puzzleslib.common.api.core.v1.ModConstructor;
 import fuzs.puzzleslib.neoforge.api.data.v3.core.DataProviderBuilder;
 import fuzs.puzzleslib.neoforge.api.init.v3.capability.NeoForgeCapabilityHelper;
@@ -24,8 +25,8 @@ public class HopperGadgetryNeoForge {
     }
 
     private static void registerCapabilities() {
-        NeoForgeCapabilityHelper.registerBlockEntityContainer(ModRegistry.GRATED_HOPPER_BLOCK_ENTITY_TYPE,
-                ModRegistry.DUCT_BLOCK_ENTITY_TYPE);
-        NeoForgeCapabilityHelper.registerEntityContainer(ModRegistry.GRATED_HOPPER_MINECART_ENTITY_TYPE);
+        NeoForgeCapabilityHelper.registerBlockEntityContainer(ModBlockEntityTypes.GRATED_HOPPER_BLOCK_ENTITY_TYPE,
+                ModBlockEntityTypes.DUCT_BLOCK_ENTITY_TYPE);
+        NeoForgeCapabilityHelper.registerEntityContainer(ModEntityTypes.GRATED_HOPPER_MINECART_ENTITY_TYPE);
     }
 }

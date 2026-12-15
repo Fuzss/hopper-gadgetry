@@ -1,6 +1,7 @@
 package fuzs.hoppergadgetry.common.world.entity.vehicle;
 
-import fuzs.hoppergadgetry.common.init.ModRegistry;
+import fuzs.hoppergadgetry.common.init.ModBlocks;
+import fuzs.hoppergadgetry.common.init.ModItems;
 import fuzs.hoppergadgetry.common.world.level.block.entity.ChuteBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,7 +31,7 @@ public class MinecartChute extends MinecartHopper {
 
     @Override
     public BlockState getDefaultDisplayBlockState() {
-        return ModRegistry.CHUTE_BLOCK.value().defaultBlockState();
+        return ModBlocks.CHUTE_BLOCK.value().defaultBlockState();
     }
 
     @Override
@@ -97,11 +98,11 @@ public class MinecartChute extends MinecartHopper {
 
     @Override
     protected Item getDropItem() {
-        return ModRegistry.CHUTE_MINECART_ITEM.value();
+        return ModItems.CHUTE_MINECART_ITEM.value();
     }
 
     @Override
     public ItemStack getPickResult() {
-        return ModRegistry.CHUTE_MINECART_ITEM.value().getDefaultInstance();
+        return ModItems.CHUTE_MINECART_ITEM.value().getDefaultInstance();
     }
 }
